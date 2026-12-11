@@ -1,336 +1,49 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ahmed Saleh | Software Engineer, Backend & Applied AI</title>
-<meta name="claude:search" content="A personal portfolio website for a software engineer with backend and applied AI projects. Visitors browse project cards, experience, education, skills and contact links. Clean light and dark layout with a teal accent and an English and Arabic language toggle. Also known as a developer portfolio or personal homepage.">
-<meta name="description" content="Ahmed Saleh: Computer Science graduate (First Honors, GPA 4.98/5) building backend systems and applied AI. Projects: TestsLab, MythBuster, AI-LAB.">
-<meta property="og:title" content="Ahmed Saleh | Software Engineer, Backend & Applied AI">
-<meta property="og:description" content="CS graduate (First Honors, 4.98/5). Backend development with FastAPI, PostgreSQL and Docker, plus applied AI with LLMs and RAG.">
-<meta property="og:type" content="website">
+<meta name="robots" content="noindex">
+<title>Ahmed Saleh | Coming soon</title>
 <style>
-@font-face{font-family:"Plex Arabic";src:url(assets/plex-arabic-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Plex Arabic";src:url(assets/plex-arabic-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
-:root{
-  --bg:#f7f8fa;--card:#fff;--ink:#14181f;--muted:#5b6472;--line:#e3e6eb;
-  --accent:#0f766e;--accent-soft:#e6f4f2;--chip:#eef1f5;
-}
-@media (prefers-color-scheme:dark){:root{
-  --bg:#0f1318;--card:#171c23;--ink:#e8ebef;--muted:#9aa4b2;--line:#262d37;
-  --accent:#2dd4bf;--accent-soft:#12302d;--chip:#212833;
-}}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Plex Arabic",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-.wrap{max-width:960px;margin:0 auto;padding:0 20px}
-
-/* language switching */
-html[lang=en] .ar{display:none!important}
-html[lang=ar] .en{display:none!important}
-.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
-
-/* nav */
-nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:18px;height:58px}
-nav .brand{font-weight:700;color:var(--ink);margin-inline-end:auto}
-nav .links{display:flex;gap:18px;font-size:.93rem}
-nav .links a{color:var(--muted)}
-nav .links a:hover{color:var(--ink);text-decoration:none}
-.langbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 14px;font:inherit;font-size:.88rem;cursor:pointer}
-.langbtn:hover{border-color:var(--accent)}
-@media (max-width:720px){nav .links{display:none}}
-
-/* hero */
-header.hero{padding:72px 0 40px}
-.hero h1{font-size:clamp(2rem,5vw,2.9rem);line-height:1.15;margin:0 0 10px;letter-spacing:-.01em}
-.hero .role{font-size:1.2rem;color:var(--accent);font-weight:700;margin:0 0 18px}
-.hero p.lead{font-size:1.08rem;color:var(--muted);max-width:680px;margin:0 0 26px}
-.btns{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:.95rem}
-.btn:hover{text-decoration:none;border-color:var(--accent)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-@media (prefers-color-scheme:dark){.btn.primary{color:#062a26}}
-.btn svg{width:18px;height:18px;flex:none}
-
-/* stats */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:44px 0 0}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
-.stat b{display:block;font-size:1.45rem;line-height:1.2}
-.stat span{color:var(--muted);font-size:.88rem}
-@media (max-width:720px){.stats{grid-template-columns:1fr 1fr}}
-
-/* sections */
-section{padding:44px 0}
-section h2{font-size:1.5rem;margin:0 0 22px;display:flex;align-items:center;gap:10px}
-section h2::before{content:"";width:6px;height:22px;border-radius:3px;background:var(--accent)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-@media (max-width:720px){.grid2{grid-template-columns:1fr}}
-
-/* projects */
-.project{display:flex;flex-direction:column;gap:10px}
-.project.feature{grid-column:1/-1}
-.project .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
-.project h3{margin:0;font-size:1.15rem}
-.project .sub{color:var(--muted);font-size:.92rem;margin:2px 0 0}
-.project p{margin:0}
-.tag{font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
-.chips{display:flex;flex-wrap:wrap;gap:6px;direction:ltr}
-html[lang=ar] .chips{justify-content:flex-end}
-.chip{font-size:.8rem;padding:3px 10px;border-radius:999px;background:var(--chip);color:var(--muted)}
-.plinks{display:flex;gap:16px;flex-wrap:wrap;font-weight:700;font-size:.93rem;margin-top:auto;padding-top:4px}
-ul.points{margin:0;padding-inline-start:20px}
-ul.points li{margin:3px 0}
-
-/* timeline */
-.tl{display:flex;flex-direction:column;gap:14px}
-.tl .row{display:grid;grid-template-columns:1fr auto;gap:4px 16px}
-.tl h3{margin:0;font-size:1.06rem}
-.tl .org{color:var(--muted);font-size:.93rem}
-.tl .date{color:var(--muted);font-size:.88rem;white-space:nowrap;direction:ltr}
-.tl p{grid-column:1/-1;margin:6px 0 0}
-
-/* skills */
-.skillgrp{margin-bottom:14px}
-.skillgrp h4{margin:0 0 8px;font-size:.92rem;color:var(--muted);font-weight:700}
-
-/* certs */
-.certs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.certs div{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:.93rem}
-.certs small{display:block;color:var(--muted)}
-@media (max-width:720px){.certs{grid-template-columns:1fr}}
-
-/* contact */
-.contact{text-align:center;padding:36px 22px}
-.contact p{color:var(--muted);max-width:560px;margin:0 auto 20px}
-.contact .btns{justify-content:center}
-footer{padding:28px 0 40px;color:var(--muted);font-size:.85rem;text-align:center}
+  @font-face { font-family: "Plex Arabic"; src: url("assets/plex-arabic-Regular.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "Plex Arabic"; src: url("assets/plex-arabic-Bold.woff2") format("woff2"); font-weight: 700; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Plex Arabic", sans-serif;
+    background: #fafafa; color: #111;
+    display: flex; align-items: center; justify-content: center;
+    padding: 2rem; text-align: center;
+  }
+  main { max-width: 34rem; }
+  h1 { font-size: clamp(2rem, 6vw, 3rem); font-weight: 700; letter-spacing: -0.02em; }
+  .ar { font-family: "Plex Arabic", sans-serif; }
+  h1.ar { font-size: clamp(1.6rem, 5vw, 2.4rem); margin-top: .25rem; }
+  p { margin-top: 1.25rem; font-size: 1.1rem; color: #444; line-height: 1.6; }
+  p.ar { margin-top: .25rem; }
+  nav { margin-top: 2rem; display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
+  a { color: #111; text-decoration: none; border-bottom: 1px solid #bbb; padding-bottom: 2px; }
+  a:hover { border-color: #111; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #111; color: #f2f2f2; }
+    p { color: #bbb; }
+    a { color: #f2f2f2; border-color: #555; }
+    a:hover { border-color: #f2f2f2; }
+  }
 </style>
 </head>
 <body>
-
-<nav>
-  <div class="wrap">
-    <a class="brand" href="#top"><span class="en">Ahmed Saleh</span><span class="ar">احمد صالح</span></a>
-    <div class="links">
-      <a href="#projects"><span class="en">Projects</span><span class="ar">المشاريع</span></a>
-      <a href="#experience"><span class="en">Experience</span><span class="ar">الخبرات</span></a>
-      <a href="#skills"><span class="en">Skills</span><span class="ar">المهارات</span></a>
-      <a href="#contact"><span class="en">Contact</span><span class="ar">التواصل</span></a>
-    </div>
-    <button class="langbtn" id="langbtn" type="button" aria-label="Switch language"><span class="en">العربية</span><span class="ar">English</span></button>
-  </div>
-</nav>
-
-<header class="hero" id="top">
-  <div class="wrap">
-    <h1><span class="en">Ahmed Saleh</span><span class="ar">احمد صالح</span></h1>
-    <p class="role"><span class="en">Software Engineer · Backend Development &amp; Applied AI</span><span class="ar">مهندس برمجيات · تطوير الأنظمة الخلفية والذكاء الاصطناعي التطبيقي</span></p>
-    <p class="lead">
-      <span class="en">Computer Science graduate with First-Class Honors (GPA 4.98/5.00) from King Abdulaziz University. I build end-to-end applications, design backend services and databases, and deploy containerized systems with Docker. I have also developed AI-powered applications with Large Language Models (LLMs) and Retrieval-Augmented Generation (RAG), backed by practical machine learning and deep learning training at KAUST Academy.</span>
-      <span class="ar">خريج علوم الحاسب بمرتبة الشرف الأولى (المعدل 4.98 من 5) من جامعة الملك عبدالعزيز. أبني تطبيقات متكاملة، وأصمم الخدمات الخلفية وقواعد البيانات، وأنشر الأنظمة في حاويات Docker. طورت كذلك تطبيقات تعتمد على النماذج اللغوية الكبيرة (LLMs) وتقنية الاسترجاع المعزز للتوليد (RAG)، إلى جانب تدريب عملي في تعلم الآلة والتعلم العميق في أكاديمية كاوست.</span>
-    </p>
-    <div class="btns">
-      <a class="btn primary" href="#projects"><span class="en">View projects</span><span class="ar">استعرض المشاريع</span></a>
-      <a class="btn en" href="assets/Ahmed_Saleh_CV_English.pdf" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>Download CV</a>
-      <a class="btn ar" href="assets/Ahmed_Saleh_CV_Arabic.pdf" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>تحميل السيرة الذاتية</a>
-      <a class="btn" href="https://www.linkedin.com/in/ahmed-saleh-az" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm7 0h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4V9.5Z"/></svg>LinkedIn</a>
-      <a class="btn" href="https://github.com/asaazamaan" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.82 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>GitHub</a>
-    </div>
-
-    <div class="stats">
-      <div class="stat"><b class="ltr">4.98 / 5</b><span class="en">GPA, First-Class Honors</span><span class="ar">المعدل، مرتبة الشرف الأولى</span></div>
-      <div class="stat"><b><span class="en">Top 300</span><span class="ar">أفضل 300</span></b><span class="en">of 16,000+ applicants, KAUST Academy 2025</span><span class="ar">من أكثر من 16,000 متقدم، أكاديمية كاوست 2025</span></div>
-      <div class="stat"><b class="ltr">300 / 2,200+</b><span class="en">selected, MENA ML Winter School 2026</span><span class="ar">مشارك مختار، المدرسة الشتوية MENA ML 2026</span></div>
-      <div class="stat"><b><span class="en">320+ h</span><span class="ar">+320 ساعة</span></b><span class="en">AI training at KAUST AI Summer School</span><span class="ar">تدريب في الذكاء الاصطناعي، المدرسة الصيفية بكاوست</span></div>
-    </div>
-  </div>
-</header>
-
-<section id="projects">
-  <div class="wrap">
-    <h2><span class="en">Projects</span><span class="ar">المشاريع</span></h2>
-    <div class="grid2">
-
-      <article class="card project feature">
-        <div class="top">
-          <div>
-            <h3>TestsLab</h3>
-            <p class="sub"><span class="en">Exam preparation SaaS for Qudrat, Tahsili and STEP · Jun 2025 to present</span><span class="ar">منصة تدريب على اختبارات القدرات والتحصيلي و STEP · من يونيو 2025 حتى الآن</span></p>
-          </div>
-          <span class="tag"><span class="en">Live beta</span><span class="ar">نسخة تجريبية متاحة</span></span>
-        </div>
-        <p><span class="en">Designed, developed and deployed a full-stack exam preparation platform. It offers timed practice, weakness-based learning and performance tracking, with role-based dashboards for students, teachers and administrators. I run it myself on a Linux VPS behind Nginx.</span><span class="ar">صممت وطورت ونشرت منصة متكاملة للتدريب على الاختبارات، تقدم تدريبًا موقوتًا وتعلمًا يركز على نقاط الضعف وتتبعًا للأداء، مع لوحات متابعة وصلاحيات حسب الدور للطلاب والمعلمين والمشرفين. أدير تشغيلها بنفسي على خادم Linux (VPS) خلف Nginx.</span></p>
-        <div class="chips"><span class="chip">React</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">Docker</span><span class="chip">Firebase Auth</span><span class="chip">Nginx</span><span class="chip">Linux VPS</span></div>
-        <div class="plinks"><a href="https://testslab.cloud/demo?ref=portfolio" target="_blank" rel="noopener"><span class="en">Try the demo ↗</span><span class="ar">جرّب العرض ↗</span></a><a href="https://testslab.cloud" target="_blank" rel="noopener">testslab.cloud ↗</a></div>
-      </article>
-
-      <article class="card project feature">
-        <div class="top">
-          <div>
-            <h3>MythBuster</h3>
-            <p class="sub"><span class="en">Automated fact-checking for Arabic videos about diabetes · KAUST Academy, Jun to Aug 2025</span><span class="ar">التحقق الآلي من الادعاءات في الفيديوهات العربية عن السكري · أكاديمية كاوست، يونيو إلى أغسطس 2025</span></p>
-          </div>
-          <span class="tag"><span class="en">Applied AI</span><span class="ar">ذكاء اصطناعي تطبيقي</span></span>
-        </div>
-        <p><span class="en">An end-to-end AI pipeline that transcribes Arabic speech, extracts check-worthy medical claims, retrieves evidence from trusted sources with real-time web search and RAG, and produces evidence-grounded Arabic verdicts using an LLM-as-a-Judge. Presented at the KAUST Academy graduation project presentation and at MENA ML Winter School 2026.</span><span class="ar">نظام ذكاء اصطناعي متكامل يحوّل الكلام العربي إلى نص، ويستخرج الادعاءات الطبية القابلة للتحقق، ويسترجع الأدلة من مصادر موثوقة عبر البحث المباشر في الويب و RAG، ثم يصدر أحكامًا عربية مبنية على الأدلة باستخدام نموذج لغوي كمُحكِّم (LLM-as-a-Judge). عُرض في عرض مشاريع التخرج بأكاديمية كاوست وفي المدرسة الشتوية MENA ML 2026.</span></p>
-        <div class="chips"><span class="chip">Whisper Large</span><span class="chip">Gemini Flash 1.5</span><span class="chip">RAG</span><span class="chip">ChromaDB</span><span class="chip">LLM-as-a-Judge</span><span class="chip">Python</span></div>
-        <div class="plinks"><a class="en" href="https://asaazamaan.github.io/mythbuster-demo/" target="_blank" rel="noopener">View demo ↗</a><a class="ar" href="https://asaazamaan.github.io/mythbuster-demo/?lang=ar" target="_blank" rel="noopener">رابط العرض ↗</a><a href="https://github.com/asaazamaan/MythBuster" target="_blank" rel="noopener"><span class="en">Code ↗</span><span class="ar">الكود ↗</span></a></div>
-      </article>
-
-      <article class="card project feature">
-        <div class="top">
-          <div>
-            <h3>AI-LAB</h3>
-            <p class="sub"><span class="en">AI model deployment &amp; hosting platform · King Abdulaziz University, Aug 2024 to May 2025</span><span class="ar">منصة نشر نماذج الذكاء الاصطناعي واستضافتها · جامعة الملك عبدالعزيز، أغسطس 2024 إلى مايو 2025</span></p>
-          </div>
-          <span class="tag"><span class="en">Backend + AI</span><span class="ar">أنظمة خلفية + ذكاء اصطناعي</span></span>
-        </div>
-        <p><span class="en">Contributed to a full-stack platform where users upload, deploy, run and manage trained AI models through a web interface and APIs. Each model runs in an isolated Docker container, with automatic dependency extraction, container image creation, web demos, model discovery and usage tracking.</span><span class="ar">ساهمت في تطوير منصة متكاملة تمكّن المستخدمين من رفع نماذج الذكاء الاصطناعي ونشرها وتشغيلها وإدارتها عبر واجهة ويب و APIs. يعمل كل نموذج في حاوية Docker معزولة، مع استخراج الاعتماديات تلقائيًا وبناء صور الحاويات وعروض ويب للنماذج واستكشافها وتتبع الاستخدام.</span></p>
-        <div class="chips"><span class="chip">FastAPI</span><span class="chip">Docker</span><span class="chip">PostgreSQL</span><span class="chip">REST APIs</span></div>
-        <div class="plinks"><span style="color:var(--muted);font-weight:400"><span class="en">Private university codebase, details on request</span><span class="ar">الكود خاص بالجامعة، التفاصيل عند الطلب</span></span></div>
-      </article>
-
-      <article class="card project">
-        <h3><span class="en">Hazardous Near-Earth Objects</span><span class="ar">تصنيف الأجسام القريبة من الأرض الخطرة</span></h3>
-        <p><span class="en">Classification on 338,199 NASA records (1910 to 2024) with SMOTE for class imbalance. Compared Logistic Regression, Decision Tree, Random Forest, XGBoost and CatBoost; Random Forest scored best on F1 and ROC-AUC.</span><span class="ar">تصنيف على 338,199 سجلًا من ناسا (1910 إلى 2024) مع SMOTE لمعالجة عدم توازن الفئات. قارنت بين Logistic Regression و Decision Tree و Random Forest و XGBoost و CatBoost، وكان Random Forest الأفضل في F1 و ROC-AUC.</span></p>
-        <div class="chips"><span class="chip">Scikit-Learn</span><span class="chip">XGBoost</span><span class="chip">Feature Engineering</span></div>
-        <div class="plinks"><a href="https://github.com/asaazamaan/Hazardous_NEOs" target="_blank" rel="noopener"><span class="en">Code ↗</span><span class="ar">الكود ↗</span></a></div>
-      </article>
-
-      <article class="card project">
-        <h3><span class="en">E-commerce Customer Segmentation</span><span class="ar">تقسيم عملاء التجارة الإلكترونية</span></h3>
-        <p><span class="en">Unsupervised learning on demographics and coupon transactions. Engineered customer-level features and compared K-Means, DBSCAN and hierarchical clustering with silhouette and Davies-Bouldin scores, finding two actionable customer segments.</span><span class="ar">تعلم غير موجّه على البيانات الديموغرافية ومعاملات القسائم. هندست خصائص على مستوى العميل وقارنت بين K-Means و DBSCAN والتجميع الهرمي بمقاييس Silhouette و Davies-Bouldin، وخلصت إلى شريحتين قابلتين للتطبيق.</span></p>
-        <div class="chips"><span class="chip">Scikit-Learn</span><span class="chip">Clustering</span><span class="chip">Power BI</span></div>
-        <div class="plinks"><a href="https://github.com/asaazamaan/E_commerce_Customers_Segmentation" target="_blank" rel="noopener"><span class="en">Code ↗</span><span class="ar">الكود ↗</span></a></div>
-      </article>
-
-      <article class="card project">
-        <h3><span class="en">Used Cars Market Analysis</span><span class="ar">تحليل سوق السيارات المستعملة</span></h3>
-        <p><span class="en">Exploratory analysis of 426,880 vehicle listings: cleaned missing and inconsistent data and compared prices across condition, type, fuel and transmission in a reproducible notebook.</span><span class="ar">تحليل استكشافي لـ 426,880 إعلان سيارة: تنظيف البيانات الناقصة وغير المتسقة ومقارنة الأسعار حسب الحالة والنوع والوقود وناقل الحركة في دفتر Jupyter قابل لإعادة التنفيذ.</span></p>
-        <div class="chips"><span class="chip">Pandas</span><span class="chip">EDA</span><span class="chip">Data Visualization</span></div>
-        <div class="plinks"><a href="https://github.com/asaazamaan/UsedCars_Dataset_Analysis" target="_blank" rel="noopener"><span class="en">Code ↗</span><span class="ar">الكود ↗</span></a></div>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-<section id="experience">
-  <div class="wrap">
-    <h2><span class="en">Experience</span><span class="ar">الخبرات</span></h2>
-    <div class="card tl">
-      <div class="row">
-        <div><h3><span class="en">Software Engineer</span><span class="ar">مهندس برمجيات</span></h3><div class="org"><span class="en">Usable Systems Lab, King Abdulaziz University</span><span class="ar">Usable Systems Lab، جامعة الملك عبدالعزيز</span></div></div>
-        <div class="date">09/2024 – 11/2026</div>
-        <p><span class="en">Contributed to the development of a Dockerized, API-first platform, including backend services, database integration, CLI tools and deployment workflows.</span><span class="ar">ساهمت في تطوير منصة تعمل بحاويات Docker وتعتمد على الـ API أولًا، شملت الخدمات الخلفية وربط قواعد البيانات وأدوات سطر الأوامر (CLI) وسير عمل النشر.</span></p>
-      </div>
-      <hr style="border:0;border-top:1px solid var(--line);margin:4px 0">
-      <div class="row">
-        <div><h3><span class="en">Artificial Intelligence Intern</span><span class="ar">متدرب ذكاء اصطناعي</span></h3><div class="org"><span class="en">AIADS Center, King Abdulaziz University</span><span class="ar">مركز AIADS، جامعة الملك عبدالعزيز</span></div></div>
-        <div class="date">06/2024 – 08/2024</div>
-        <p><span class="en">Developed and trained a CNN-LSTM model for car behavior classification from dashcam video, covering data preprocessing, model evaluation and hyperparameter tuning.</span><span class="ar">طورت ودرّبت نموذج CNN-LSTM لتصنيف سلوك السيارات من فيديو كاميرات القيادة، وتوليت معالجة البيانات وتقييم النموذج وضبط المعاملات.</span></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="education">
-  <div class="wrap">
-    <h2><span class="en">Education &amp; programs</span><span class="ar">التعليم والبرامج</span></h2>
-    <div class="card tl">
-      <div class="row">
-        <div><h3><span class="en">B.Sc. Computer Science, AI track</span><span class="ar">بكالوريوس علوم الحاسب، مسار الذكاء الاصطناعي</span></h3><div class="org"><span class="en">King Abdulaziz University · GPA 4.98/5.00, First Honors · Certificates of Excellence five years in a row</span><span class="ar">جامعة الملك عبدالعزيز · المعدل 4.98 من 5، مرتبة الشرف الأولى · شهادات تفوق خمس سنوات متتالية</span></div></div>
-        <div class="date">01/2020 – 05/2025</div>
-      </div>
-      <hr style="border:0;border-top:1px solid var(--line);margin:4px 0">
-      <div class="row">
-        <div><h3><span class="en">KAUST Academy AI Summer School 2025, Finalist</span><span class="ar">المدرسة الصيفية للذكاء الاصطناعي في أكاديمية كاوست 2025، متأهل نهائي</span></h3><div class="org"><span class="en">King Abdullah University of Science and Technology</span><span class="ar">جامعة الملك عبدالله للعلوم والتقنية (كاوست)</span></div></div>
-        <div class="date">06/2025 – 08/2025</div>
-        <p><span class="en">Advanced from 16,000+ applicants to the final group of 300 in a multi-stage national program, then completed 320+ hours of machine learning and deep learning training covering Computer Vision, NLP and Reinforcement Learning. Recognized as a top participant in the program's Kaggle competitions tournament.</span><span class="ar">تقدمت في برنامج وطني متعدد المراحل من أكثر من 16,000 متقدم إلى المجموعة النهائية من أفضل 300 طالب، ثم أكملت أكثر من 320 ساعة تدريب في تعلم الآلة والتعلم العميق شملت الرؤية الحاسوبية ومعالجة اللغات الطبيعية والتعلم المعزز. وكنت من أبرز المشاركين في بطولة مسابقات Kaggle ضمن البرنامج.</span></p>
-      </div>
-      <hr style="border:0;border-top:1px solid var(--line);margin:4px 0">
-      <div class="row">
-        <div><h3><span class="en">MENA ML Winter School 2026, Selected Participant</span><span class="ar">المدرسة الشتوية لتعلم الآلة MENA ML 2026، مشارك مختار</span></h3><div class="org"><span class="en">Held at KAUST</span><span class="ar">أقيمت في كاوست</span></div></div>
-        <div class="date">01/2026</div>
-        <p><span class="en">Selected among 300 participants from 2,200+ applicants for lectures, hands-on labs and research sessions led by experts from institutions such as Google DeepMind and QCRI.</span><span class="ar">اختِرت ضمن 300 مشارك من أكثر من 2,200 متقدم لمحاضرات ومعامل تطبيقية وجلسات بحثية قدّمها خبراء من مؤسسات مثل Google DeepMind و QCRI.</span></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="skills">
-  <div class="wrap">
-    <h2><span class="en">Skills</span><span class="ar">المهارات</span></h2>
-    <div class="grid2">
-      <div class="card">
-        <div class="skillgrp"><h4><span class="en">Backend &amp; data</span><span class="ar">الأنظمة الخلفية والبيانات</span></h4>
-          <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">REST APIs</span><span class="chip">OpenAPI (Swagger)</span><span class="chip">SQL</span><span class="chip">PostgreSQL</span><span class="chip">ETL / data pipelines</span><span class="chip">Java</span></div></div>
-        <div class="skillgrp" style="margin:0"><h4><span class="en">DevOps &amp; tools</span><span class="ar">النشر والأدوات</span></h4>
-          <div class="chips"><span class="chip">Docker</span><span class="chip">Linux (VPS)</span><span class="chip">Nginx</span><span class="chip">Amazon S3</span><span class="chip">CLI tools</span><span class="chip">Git</span><span class="chip">React</span></div></div>
-      </div>
-      <div class="card">
-        <div class="skillgrp"><h4><span class="en">AI &amp; machine learning</span><span class="ar">الذكاء الاصطناعي وتعلم الآلة</span></h4>
-          <div class="chips"><span class="chip">PyTorch</span><span class="chip">LLMs</span><span class="chip">RAG</span><span class="chip">Computer Vision</span><span class="chip">NLP</span><span class="chip">Scikit-Learn</span><span class="chip">XGBoost</span></div></div>
-        <div class="skillgrp" style="margin:0"><h4><span class="en">Analysis &amp; languages</span><span class="ar">التحليل واللغات</span></h4>
-          <div class="chips"><span class="chip">Pandas</span><span class="chip">Power BI</span><span class="chip"><span class="en">Arabic (native)</span><span class="ar">العربية (اللغة الأم)</span></span><span class="chip"><span class="en">English (IELTS 6.5)</span><span class="ar">الإنجليزية (IELTS 6.5)</span></span></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="certificates">
-  <div class="wrap">
-    <h2><span class="en">Certificates</span><span class="ar">الشهادات</span></h2>
-    <div class="certs">
-      <div><span class="en">IBM Back-End Development Professional Certificate</span><span class="ar">شهادة IBM الاحترافية في تطوير الـ Back-End</span><small><span class="en">IBM · 11 courses</span><span class="ar">IBM · 11 مقررًا</span></small></div>
-      <div><span class="en">Mathematics for ML &amp; Data Science Specialization</span><span class="ar">تخصص الرياضيات لتعلم الآلة وعلم البيانات</span><small>DeepLearning.AI</small></div>
-      <div><span class="en">Data Science &amp; Machine Learning</span><span class="ar">علم البيانات وتعلم الآلة</span><small>Microsoft Student Club, EELU</small></div>
-      <div><span class="en">Artificial Intelligence Track Certificate</span><span class="ar">شهادة مسار الذكاء الاصطناعي</span><small><span class="en">King Abdulaziz University</span><span class="ar">جامعة الملك عبدالعزيز</span></small></div>
-    </div>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="wrap">
-    <div class="card contact">
-      <h2 style="justify-content:center"><span class="en">Let's work together</span><span class="ar">لنعمل معًا</span></h2>
-      <p><span class="en">I'm open to software engineering, backend and applied AI roles in Saudi Arabia, on-site, hybrid or remote. I'm available to start immediately.</span><span class="ar">أبحث عن فرص في هندسة البرمجيات وتطوير الأنظمة الخلفية والذكاء الاصطناعي التطبيقي في المملكة العربية السعودية، حضوريًا أو هجينًا أو عن بُعد، ومستعد للبدء فورًا.</span></p>
-      <div class="btns">
-        <a class="btn primary" href="mailto:asaazamaan@gmail.com">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="ltr">asaazamaan@gmail.com</span></a>
-        <a class="btn" href="https://www.linkedin.com/in/ahmed-saleh-az" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn" href="https://github.com/asaazamaan" target="_blank" rel="noopener">GitHub</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer><span class="en">Ahmed Saleh · Jeddah, Saudi Arabia</span><span class="ar">احمد صالح · جدة، المملكة العربية السعودية</span></footer>
-
-<script>
-(function(){
-  var html=document.documentElement;
-  var titles={en:"Ahmed Saleh | Software Engineer, Backend & Applied AI",ar:"احمد صالح | مهندس برمجيات، أنظمة خلفية وذكاء اصطناعي"};
-  function set(l){
-    html.lang=l;html.dir=l==="ar"?"rtl":"ltr";document.title=titles[l];
-    try{localStorage.setItem("lang",l)}catch(e){}
-    var u=new URL(location.href);
-    if(l==="ar")u.searchParams.set("lang","ar");else u.searchParams.delete("lang");
-    try{history.replaceState(null,"",u)}catch(e){}
-  }
-  var q=new URLSearchParams(location.search).get("lang");
-  var saved=null;try{saved=localStorage.getItem("lang")}catch(e){}
-  set(q==="ar"||q==="en"?q:(saved||"en"));
-  document.getElementById("langbtn").addEventListener("click",function(){set(html.lang==="ar"?"en":"ar")});
-})();
-</script>
+<main>
+  <h1>Ahmed Saleh</h1>
+  <h1 class="ar" lang="ar" dir="rtl">احمد صالح</h1>
+  <p>My portfolio is coming soon.</p>
+  <p class="ar" lang="ar" dir="rtl">الموقع قيد الإنشاء، قريبًا.</p>
+  <nav>
+    <a href="https://www.linkedin.com/in/ahmed-saleh-az/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/asaazamaan" target="_blank" rel="noopener">GitHub</a>
+    <a href="mailto:asaazamaan@gmail.com">Email</a>
+  </nav>
+</main>
 </body>
 </html>
